@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang chủ | DGM Library</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="shadow-sm">
+        <div class="bg-light py-1">
+            <div class="container d-flex justify-content-end align-items-center">
+                <div class="dropdown">
+                    <a href="#" class="text-decoration-none text-dark dropdown-toggle" id="accountDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-circle-user"></i> <span id="accountName">Tài khoản</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="accountDropdown">
+                        <li id="menuLogin"><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="fa-solid fa-right-to-bracket me-2"></i>Đăng nhập</a></li>
+                        <li id="menuRegister"><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#registerModal"><i class="fa-solid fa-user-plus me-2"></i>Đăng ký</a></li>
+                        <li id="menuProfile" style="display: none;"><a class="dropdown-item" href="thong-tin-tai-khoan.html"><i class="fa-solid fa-address-card me-2"></i>Thông tin tài khoản</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li id="menuLogout" style="display: none;"><a class="dropdown-item text-danger" href="#" id="btnLogout"><i class="fa-solid fa-right-from-bracket me-2"></i>Đăng xuất</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #004b87;">
+            <div class="container">
+                <a class="navbar-brand fw-bold fs-3" href="index.html">
+                    <i class="fa-solid fa-book-open-reader"></i> DGM Library
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto fw-semibold">
+                        <li class="nav-item"><a class="nav-link active" href="index.html">Trang chủ</a></li>
+                        <li class="nav-item dropdown dropdown-hover">
+                            <a class="nav-link dropdown-toggle" href="gioi-thieu.html" id="navbarDropdownIntro" role="button" aria-expanded="false">Giới thiệu</a>
+                            <ul class="dropdown-menu shadow border-0" aria-labelledby="navbarDropdownIntro">
+                                <li><a class="dropdown-item" href="gioi-thieu.html#gioi-thieu-chung">Giới thiệu thư viện</a></li>
+                                <li><a class="dropdown-item" href="gioi-thieu.html#noi-quy">Nội quy thư viện</a></li>
+                                <li><a class="dropdown-item" href="gioi-thieu.html#thong-ke">Bảng thống kê</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown dropdown-hover">
+                            <a class="nav-link dropdown-toggle" href="thong-tin-chung.html" id="navbarDropdownInfo" role="button" aria-expanded="false">Thông tin chung</a>
+                            <ul class="dropdown-menu shadow border-0" aria-labelledby="navbarDropdownInfo">
+                                <li><a class="dropdown-item" href="thong-tin-chung.html#thoi-gian">Thời gian hoạt động</a></li>
+                                <li><a class="dropdown-item" href="thong-tin-chung.html#dich-vu">Dịch vụ thư viện</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="tra-cuu.html">Tra cứu tài liệu</a></li>
+                        <li class="nav-item"><a class="nav-link" href="gop-y.html">Góp ý</a></li>
+                        <li class="nav-item"><a class="nav-link" href="lien-he.html">Liên hệ</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero-section d-flex align-items-center justify-content-center text-center">
+        <video autoplay loop muted playsinline class="hero-video">
+            <source src="https://media.istockphoto.com/id/2149501595/vi/video/ti%E1%BA%BFn-v%E1%BB%81-ph%C3%ADa-tr%C6%B0%E1%BB%9Bc-trong-th%C6%B0-vi%E1%BB%87n.mp4?s=mp4-640x640-is&k=20&c=SlfWxtqW1Ot65deV5d0iH5kEhBQikTEdsiYcyB-pPlc=" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        
+        <div class="container position-relative" style="z-index: 2;">
+            <h1 class="text-white fw-bold mb-4 drop-shadow">TÌM KIẾM TÀI LIỆU THƯ VIỆN</h1>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <form id="heroSearchForm" class="bg-white p-2 rounded shadow d-flex" action="tra-cuu.html" method="GET">
+                        <input type="text" id="mainSearchInput" name="keyword" class="form-control border-0 shadow-none px-3" placeholder="Nhập tên sách, tác giả..." autocomplete="off">
+                        <button type="submit" class="btn btn-primary px-4" style="background-color: #004b87; border: none;"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </form>
+                    <div id="searchError" class="text-warning mt-2" style="display: none; font-weight: bold;">Vui lòng nhập từ khóa để tìm kiếm!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container mt-n5 position-relative" style="z-index: 10;">
+        <div class="row justify-content-center">
+            <div class="col-md-10 bg-white shadow rounded p-4 d-flex justify-content-around text-center flex-wrap quick-links">
+                <a href="thong-tin-chung.html#thoi-gian" class="text-decoration-none text-dark p-2">
+                    <i class="fa-regular fa-clock fs-2 text-primary mb-2"></i>
+                    <h6 class="fw-bold">Giờ mở cửa</h6>
+                </a>
+                <a href="thong-tin-chung.html#dich-vu" class="text-decoration-none text-dark p-2">
+                    <i class="fa-solid fa-book-bookmark fs-2 text-primary mb-2"></i>
+                    <h6 class="fw-bold">Mượn - Trả sách</h6>
+                </a>
+                <a href="tra-cuu.html" class="text-decoration-none text-dark p-2">
+                    <i class="fa-solid fa-laptop fs-2 text-primary mb-2"></i>
+                    <h6 class="fw-bold">Tra cứu nhanh</h6>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container my-5">
+        <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-4">
+            <h2 class="text-uppercase fw-bold mb-0" style="color: #004b87;">Sách Mới Cập Nhật</h2>
+            <a href="tra-cuu.html" class="text-decoration-none" style="color: #004b87;">Xem tất cả <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        
+        <div class="row" id="bookCatalog">
+            
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4 book-item book-card" data-type="digital" data-category="van-hoc">
+                <div class="card h-100 shadow-sm border-0 position-relative">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2zGaruOrWz_-lEhFaTX0QpQ6wwQHQlrN7rg&s" class="card-img-top book-cover" alt="Bìa sách" style="height: 350px; object-fit: cover; cursor: pointer;">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between mb-2 book-badges">
+                            <span class="badge bg-primary">Văn học</span>
+                            <span class="badge bg-success"><i class="fa-solid fa-cloud-arrow-down me-1"></i>Tài liệu số</span>
+                        </div>
+                        <h5 class="card-title book-title fs-5 fw-bold mb-2" style="color: #004b87;">Chuyện Tình New York</h5>
+                        <p class="card-text text-muted small mb-1 book-author"><strong>Tác giả:</strong> Hà Kin</p>
+                        <p class="card-text text-muted small mb-3 text-truncate-4">Một câu chuyện tình yêu dựa trên trải nghiệm thật của tác giả tại New York, kể về mối tình lãng mạn nhưng đầy sóng gió giữa một cô gái Việt và chàng trai ngoại quốc.</p>
+                        <a href="tra-cuu.html?keyword=Chuyện Tình New York" class="btn btn-outline-primary mt-auto btn-sm w-100 fw-bold" style="border-color: #004b87; color: #004b87;">
+                            <i class="fa-solid fa-circle-info me-1"></i> Xem chi tiết
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4 book-item book-card" data-type="book" data-category="van-hoc">
+                <div class="card h-100 shadow-sm border-0 position-relative">
+                    <img src="https://easyeducation.vn/wp-content/uploads/2021/08/truyen-to-kill-a-mockingbird.jpg" class="card-img-top book-cover" alt="Bìa sách" style="height: 350px; object-fit: cover; cursor: pointer;">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between mb-2 book-badges">
+                            <span class="badge bg-primary">Văn học</span>
+                            <span class="badge bg-secondary"><i class="fa-solid fa-book me-1"></i>Sách in</span>
+                        </div>
+                        <h5 class="card-title book-title fs-5 fw-bold mb-2" style="color: #004b87;">To Kill a Mockingbird</h5>
+                        <p class="card-text text-muted small mb-1 book-author"><strong>Tác giả:</strong> Harper Lee</p>
+                        <p class="card-text text-muted small mb-3 text-truncate-4">Tác phẩm kinh điển này khai thác sâu sắc các vấn đề về phân biệt chủng tộc và sự bất công tại miền Nam nước Mỹ qua góc nhìn ngây thơ của cô bé Scout.</p>
+                        <a href="tra-cuu.html?keyword=To Kill a Mockingbird" class="btn btn-outline-primary mt-auto btn-sm w-100 fw-bold" style="border-color: #004b87; color: #004b87;">
+                            <i class="fa-solid fa-circle-info me-1"></i> Xem chi tiết
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4 book-item book-card" data-type="digital" data-category="cong-nghe">
+                <div class="card h-100 shadow-sm border-0 position-relative">
+                    <img src="https://eloquentjavascript.net/img/cover.jpg" class="card-img-top book-cover" alt="Bìa sách" style="height: 350px; object-fit: cover; cursor: pointer;">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between mb-2 book-badges">
+                            <span class="badge bg-info text-dark">Công nghệ</span>
+                            <span class="badge bg-success"><i class="fa-solid fa-cloud-arrow-down me-1"></i>Tài liệu số</span>
+                        </div>
+                        <h5 class="card-title book-title fs-5 fw-bold mb-2" style="color: #004b87;">Eloquent JavaScript</h5>
+                        <p class="card-text text-muted small mb-1 book-author"><strong>Tác giả:</strong> Marijn Haverbeke</p>
+                        <p class="card-text text-muted small mb-3 text-truncate-4">Cuốn sách hướng dẫn học JavaScript từ cơ bản đến nâng cao, giúp hiểu cách hoạt động của ngôn ngữ và xây dựng ứng dụng web thực tế.</p>
+                        <a href="tra-cuu.html?keyword=Eloquent JavaScript" class="btn btn-outline-primary mt-auto btn-sm w-100 fw-bold" style="border-color: #004b87; color: #004b87;">
+                            <i class="fa-solid fa-circle-info me-1"></i> Xem chi tiết
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4 book-item book-card" data-type="book" data-category="kinh-te">
+                <div class="card h-100 shadow-sm border-0 position-relative">
+                    <img src="https://m.media-amazon.com/images/I/71yqXZeTuxL._AC_UF1000,1000_QL80_.jpg" class="card-img-top book-cover" alt="Bìa sách" style="height: 350px; object-fit: cover; cursor: pointer;">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between mb-2 book-badges">
+                            <span class="badge bg-warning text-dark">Kinh tế</span>
+                            <span class="badge bg-secondary"><i class="fa-solid fa-book me-1"></i>Sách in</span>
+                        </div>
+                        <h5 class="card-title book-title fs-5 fw-bold mb-2" style="color: #004b87;">The Wealth of Nations</h5>
+                        <p class="card-text text-muted small mb-1 book-author"><strong>Tác giả:</strong> Adam Smith</p>
+                        <p class="card-text text-muted small mb-3 text-truncate-4">Được xem là tác phẩm nền tảng của kinh tế học cổ điển, cuốn sách phân tích chi tiết về sự phân công lao động, năng suất và cách thị trường tự do vận hành.</p>
+                        <a href="tra-cuu.html?keyword=The Wealth of Nations" class="btn btn-outline-primary mt-auto btn-sm w-100 fw-bold" style="border-color: #004b87; color: #004b87;">
+                            <i class="fa-solid fa-circle-info me-1"></i> Xem chi tiết
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="text-white pt-5 pb-3" style="background-color: #002e5b;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-5 mb-4">
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-book-open-reader"></i> DGM Library</h5>
+                    <p><i class="fa-solid fa-location-dot me-2"></i> 1 Đ. Võ Văn Ngân, Linh Chiểu, Thủ Đức, Hồ Chí Minh</p>
+                    <p><i class="fa-solid fa-phone me-2"></i> 0359 005 730</p>
+                    <p><i class="fa-solid fa-envelope me-2"></i> dgm.library@gmail.com</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="fw-bold mb-3">Liên kết nhanh</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="tra-cuu.html" class="text-white text-decoration-none">Tra cứu tài liệu</a></li>
+                        <li class="mb-2"><a href="thong-tin-chung.html" class="text-white text-decoration-none">Thời gian hoạt động</a></li>
+                        <li class="mb-2"><a href="gop-y.html" class="text-white text-decoration-none">Góp ý</a></li>
+                        <li class="mb-2 mt-4"><a href="admin.html" class="text-white text-decoration-none opacity-50"><i class="fa-solid fa-shield-halved me-1"></i> Quản trị viên</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Thống kê truy cập</h5>
+                    <p>Đang online: <strong>12</strong></p>
+                    <p>Tổng truy cập: <strong>8,452</strong></p>
+                </div>
+            </div>
+            <div class="border-top border-secondary pt-3 mt-3 text-center small">
+                &copy; 2026 Bản quyền thuộc về Nhóm DGM. Đồ án môn Thiết kế Web cơ bản.
+            </div>
+        </div>
+    </footer>
+
+    <button id="btnScrollTop" class="btn text-white rounded-circle shadow" title="Lên đầu trang" style="background-color: #004b87; border: none;">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header text-white" style="background-color: #004b87;">
+                    <h5 class="modal-title fw-bold" id="loginModalLabel">Đăng Nhập</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginUsername" class="form-label">Tài khoản:</label>
+                            <input type="text" class="form-control" id="loginUsername" placeholder="Nhập Email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Mật khẩu</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="loginPassword" required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="loginPassword">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                            <div id="loginError" class="text-danger mt-1 small" style="display:none;">Sai tên đăng nhập hoặc mật khẩu!</div>
+                        </div>
+                        <div class="d-flex justify-content-end mb-3">
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal" data-bs-dismiss="modal" class="text-decoration-none" style="color: #004b87;">Quên mật khẩu?</a>
+                        </div>
+                        <button type="submit" class="btn text-white w-100 fw-bold" style="background-color: #004b87;">ĐĂNG NHẬP</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header text-white" style="background-color: #004b87;">
+                    <h5 class="modal-title fw-bold" id="registerModalLabel">Đăng Ký Tài Khoản Mới</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label for="regEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="regEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regName" class="form-label">Họ và tên</label>
+                            <input type="text" class="form-control" id="regName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPhone" class="form-label">Số điện thoại</label>
+                            <input type="tel" class="form-control" id="regPhone" pattern="[0-9]{10,11}" title="Vui lòng nhập từ 10-11 số" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPassword" class="form-label">Mật khẩu</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="regPassword" minlength="6" required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="regPassword">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regConfirm" class="form-label">Xác nhận mật khẩu</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="regConfirm" required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="regConfirm">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                            <div id="passwordError" class="text-danger mt-1 small" style="display:none;">Mật khẩu không khớp!</div>
+                        </div>
+                        <button type="submit" class="btn text-white w-100 fw-bold" style="background-color: #004b87;">ĐĂNG KÝ</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header text-white" style="background-color: #004b87;">
+                    <h5 class="modal-title fw-bold" id="forgotLabel">Khôi Phục Mật Khẩu</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="forgotForm">
+                        <p class="text-muted">Vui lòng nhập email bạn đã đăng ký. Chúng tôi sẽ gửi đường dẫn khôi phục mật khẩu vào email của bạn.</p>
+                        <div class="mb-3">
+                            <label for="forgotEmail" class="form-label">Email của bạn</label>
+                            <input type="email" class="form-control" id="forgotEmail" required>
+                        </div>
+                        <button type="submit" class="btn text-white w-100 fw-bold" style="background-color: #004b87;">GỬI YÊU CẦU</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="bookDetailModal" tabindex="-1" aria-labelledby="bookDetailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header text-white" style="background-color: #004b87;">
+                    <h5 class="modal-title fw-bold" id="modalBookTitle">Thông tin chi tiết tài liệu</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row">
+                        <div class="col-md-4 mb-3 mb-md-0 text-center">
+                            <img id="modalBookImg" src="" alt="Bìa sách" class="img-fluid rounded shadow" style="max-height: 350px; object-fit: cover;">
+                        </div>
+                        <div class="col-md-8">
+                            <div id="modalBookBadges" class="mb-2"></div>
+                            <h4 id="modalBookName" class="fw-bold mb-3" style="color: #004b87;"></h4>
+                            <p id="modalBookAuthor" class="mb-1 fs-6"></p>
+                            <p id="modalBookInfo" class="mb-3 fs-6"></p>
+                            <h6 class="fw-bold border-bottom pb-2 mt-4">Nội dung giới thiệu:</h6>
+                            <p id="modalBookDesc" class="text-justify text-muted" style="line-height: 1.8;"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    <a href="#" id="modalBookLink" target="_blank" class="btn text-white fw-bold px-4" style="background-color: #004b87; display: none;"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

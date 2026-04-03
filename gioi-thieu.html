@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu | DGM Library</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="shadow-sm">
+        <div class="bg-light py-1">
+            <div class="container d-flex justify-content-end align-items-center">
+                <div class="dropdown">
+                    <a href="#" class="text-decoration-none text-dark dropdown-toggle" id="accountDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-circle-user"></i> <span id="accountName">Tài khoản</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="accountDropdown">
+                        <li id="menuLogin"><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="fa-solid fa-right-to-bracket me-2"></i>Đăng nhập</a></li>
+                        <li id="menuRegister"><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#registerModal"><i class="fa-solid fa-user-plus me-2"></i>Đăng ký</a></li>
+                        <li id="menuProfile"><a class="dropdown-item" href="thong-tin-tai-khoan.html"><i class="fa-solid fa-address-card me-2"></i>Thông tin tài khoản</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li id="menuLogout" style="display: none;"><a class="dropdown-item text-danger" href="#" id="btnLogout"><i class="fa-solid fa-right-from-bracket me-2"></i>Đăng xuất</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #004b87;">
+            <div class="container">
+                <a class="navbar-brand fw-bold fs-3" href="index.html">
+                    <i class="fa-solid fa-book-open-reader"></i> DGM Library
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto fw-semibold">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                        
+                        <li class="nav-item dropdown dropdown-hover">
+                            <a class="nav-link active dropdown-toggle" href="gioi-thieu.html" id="navbarDropdownIntro" role="button" aria-expanded="false">
+                                Giới thiệu
+                            </a>
+                            <ul class="dropdown-menu shadow border-0" aria-labelledby="navbarDropdownIntro">
+                                <li><a class="dropdown-item" href="gioi-thieu.html#gioi-thieu-chung">Giới thiệu thư viện</a></li>
+                                <li><a class="dropdown-item" href="gioi-thieu.html#noi-quy">Nội quy thư viện</a></li>
+                                <li><a class="dropdown-item" href="gioi-thieu.html#thong-ke">Bảng thống kê</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown dropdown-hover">
+                            <a class="nav-link dropdown-toggle" href="thong-tin-chung.html" id="navbarDropdownInfo" role="button" aria-expanded="false">
+                                Thông tin chung
+                            </a>
+                            <ul class="dropdown-menu shadow border-0" aria-labelledby="navbarDropdownInfo">
+                                <li><a class="dropdown-item" href="thong-tin-chung.html#thoi-gian">Thời gian hoạt động</a></li>
+                                <li><a class="dropdown-item" href="thong-tin-chung.html#dich-vu">Thông tin chung</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item"><a class="nav-link" href="tra-cuu.html">Tra cứu tài liệu</a></li>
+                        <li class="nav-item"><a class="nav-link" href="gop-y.html">Góp ý</a></li>
+                        <li class="nav-item"><a class="nav-link" href="lien-he.html">Liên hệ</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="bg-light py-5 border-bottom text-center">
+        <div class="container">
+            <h1 id="pageTitle" class="fw-bold text-uppercase" style="color: #004b87;">Giới Thiệu Thư Viện</h1>
+            <p id="pageSubtitle" class="text-muted fs-5">Khám phá không gian tri thức hiện đại của chúng tôi</p>
+        </div>
+    </div>
+
+    <main class="container my-5">
+        <section id="gioi-thieu-chung" class="row align-items-center mb-5">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <img src="https://hanoidep.vn/wp-content/uploads/2026/03/Thu-Vien-Ha-Noi-2-D.-Quang-Trung-Phuong-Ha-Dong-Ha-Noi-1200x900.jpg" alt="Thư viện số" class="img-fluid rounded shadow">
+            </div>
+            <div class="col-md-6">
+                <h2 class="fw-bold mb-3" style="color: #004b87;">Giới Thiệu Thư Viện Số</h2>
+                <p style="line-height: 1.8; text-align: justify;">
+                    Thư viện số là một không gian tri thức hiện đại, nơi lưu trữ và cung cấp tài liệu dưới dạng điện tử nhằm phục vụ nhu cầu học tập, nghiên cứu và giải trí của người dùng. Với sự phát triển của công nghệ, thư viện số giúp người dùng dễ dàng truy cập nguồn tài liệu mọi lúc, mọi nơi thông qua các thiết bị như máy tính, điện thoại hoặc máy tính bảng.
+                </p>
+                <p style="line-height: 1.8; text-align: justify;">
+                    Thư viện của chúng tôi được xây dựng với mục tiêu mang đến nguồn tri thức phong phú, đa dạng và tiện lợi. Hệ thống tài liệu bao gồm sách điện tử (e-book), tài liệu học thuật, báo cáo nghiên cứu, tạp chí khoa học và nhiều loại tài nguyên số khác. Giao diện thân thiện, dễ sử dụng cùng hệ thống tìm kiếm thông minh giúp người dùng nhanh chóng tiếp cận thông tin cần thiết.
+                </p>
+            </div>
+        </section>
+
+        <section id="noi-quy" class="row justify-content-center mb-5 d-none">
+            <div class="col-lg-10">
+                <div class="card shadow-sm border-0" style="border-top: 4px solid #dc3545;">
+                    <div class="card-body p-4 p-md-5">
+                        <div class="d-flex align-items-center mb-4">
+                            <i class="fa-solid fa-scale-balanced fa-2x text-danger me-3"></i>
+                            <h3 class="card-title fw-bold mb-0">Nội Quy Thư Viện</h3>
+                        </div>
+                        <p class="text-muted mb-4 fs-5">Để đảm bảo môi trường học tập văn minh và hiệu quả, người dùng cần tuân thủ các quy định sau:</p>
+                        
+                        <ul class="list-group list-group-flush fs-5">
+                            <li class="list-group-item bg-transparent px-0 py-3 d-flex">
+                                <i class="fa-solid fa-circle-check text-success mt-1 me-3"></i>
+                                <span>Sử dụng tài khoản cá nhân để đăng nhập và không chia sẻ cho người khác.</span>
+                            </li>
+                            <li class="list-group-item bg-transparent px-0 py-3 d-flex">
+                                <i class="fa-solid fa-circle-check text-success mt-1 me-3"></i>
+                                <span>Không sao chép, phát tán tài liệu trái phép dưới mọi hình thức.</span>
+                            </li>
+                            <li class="list-group-item bg-transparent px-0 py-3 d-flex">
+                                <i class="fa-solid fa-circle-check text-success mt-1 me-3"></i>
+                                <span>Tôn trọng bản quyền và quyền sở hữu trí tuệ của tài liệu.</span>
+                            </li>
+                            <li class="list-group-item bg-transparent px-0 py-3 d-flex">
+                                <i class="fa-solid fa-circle-check text-success mt-1 me-3"></i>
+                                <span>Không sử dụng thư viện cho mục đích vi phạm pháp luật.</span>
+                            </li>
+                            <li class="list-group-item bg-transparent px-0 py-3 d-flex">
+                                <i class="fa-solid fa-circle-check text-success mt-1 me-3"></i>
+                                <span>Giữ gìn môi trường học tập lành mạnh, không đăng tải nội dung không phù hợp.</span>
+                            </li>
+                            <li class="list-group-item bg-transparent px-0 py-3 d-flex">
+                                <i class="fa-solid fa-circle-check text-success mt-1 me-3"></i>
+                                <span>Tuân thủ hướng dẫn của hệ thống và quản trị viên thư viện.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="thong-ke" class="row justify-content-center mb-5 d-none">
+            <div class="col-lg-10">
+                <div class="card shadow-sm border-0" style="border-top: 4px solid #004b87;">
+                    <div class="card-body p-4 p-md-5">
+                        <div class="d-flex align-items-center mb-4">
+                            <i class="fa-solid fa-chart-pie fa-2x me-3" style="color: #004b87;"></i>
+                            <h3 class="card-title fw-bold mb-0">Bảng Số Liệu Thống Kê</h3>
+                        </div>
+                        <p class="text-muted mb-4 fs-5">Những con số nổi bật thể hiện quy mô và sự phát triển của Thư viện số DGM:</p>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover table-bordered align-middle text-center mt-3 fs-5">
+                                <thead class="table-primary text-dark">
+                                    <tr>
+                                        <th scope="col" class="py-3" width="50%">Chỉ số</th>
+                                        <th scope="col" class="py-3" width="50%">Số liệu</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-semibold text-start px-4 py-3">Tổng số tài liệu</td>
+                                        <td class="text-primary fw-bold fs-4">15.000+ <span class="fs-6 fw-normal text-muted">đầu sách</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-semibold text-start px-4 py-3">Số người dùng đăng ký</td>
+                                        <td class="text-primary fw-bold fs-4">5.000+ <span class="fs-6 fw-normal text-muted">người</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-semibold text-start px-4 py-3">Lượt truy cập mỗi tháng</td>
+                                        <td class="text-primary fw-bold fs-4">20.000+ <span class="fs-6 fw-normal text-muted">lượt</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-semibold text-start px-4 py-3">Lượt mượn/tải mỗi tháng</td>
+                                        <td class="text-primary fw-bold fs-4">8.000+ <span class="fs-6 fw-normal text-muted">lượt</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-semibold text-start px-4 py-3">Số tài liệu mới mỗi tháng</td>
+                                        <td class="text-primary fw-bold fs-4">300+ <span class="fs-6 fw-normal text-muted">tài liệu</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-semibold text-start px-4 py-3">Tỷ lệ người dùng thường xuyên</td>
+                                        <td class="text-primary fw-bold fs-4">70%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-white pt-5 pb-3" style="background-color: #002e5b;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-5 mb-4">
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-book-open-reader"></i> DGM Library</h5>
+                    <p><i class="fa-solid fa-location-dot me-2"></i> Nguyễn Văn Bảo, Phường 4, Gò Vấp, TP.HCM</p>
+                    <p><i class="fa-solid fa-phone me-2"></i> 0123 456 789</p>
+                    <p><i class="fa-solid fa-envelope me-2"></i> dgm.library@gmail.com</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="fw-bold mb-3">Liên kết nhanh</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="tra-cuu.html" class="text-white text-decoration-none">Tra cứu tài liệu</a></li>
+                        <li class="mb-2"><a href="thong-tin-chung.html" class="text-white text-decoration-none">Thời gian hoạt động</a></li>
+                        <li class="mb-2"><a href="gop-y.html" class="text-white text-decoration-none">Góp ý</a></li>
+                        <li class="mb-2 mt-4"><a href="admin.html" class="text-white text-decoration-none opacity-50"><i class="fa-solid fa-shield-halved me-1"></i> Quản trị viên</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Thống kê truy cập</h5>
+                    <p>Đang online: <strong>12</strong></p>
+                    <p>Tổng truy cập: <strong>8,452</strong></p>
+                </div>
+            </div>
+            <div class="border-top border-secondary pt-3 mt-3 text-center small">
+                &copy; 2026 Bản quyền thuộc về Nhóm DGM. Đồ án môn Thiết kế Web cơ bản.
+            </div>
+        </div>
+    </footer>
+
+    <button id="btnScrollTop" class="btn text-white rounded-circle shadow" title="Lên đầu trang" style="background-color: #004b87; border: none;">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header text-white" style="background-color: #004b87;">
+                    <h5 class="modal-title fw-bold" id="loginModalLabel">Đăng Nhập</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginUsername" class="form-label">Tài khoản:</label>
+                            <input type="text" class="form-control" id="loginUsername" placeholder="Nhập Email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Mật khẩu</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="loginPassword" required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="loginPassword">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                            <div id="loginError" class="text-danger mt-1 small" style="display:none;">Sai tên đăng nhập hoặc mật khẩu!</div>
+                        </div>
+                        <div class="d-flex justify-content-end mb-3">
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal" data-bs-dismiss="modal" class="text-decoration-none" style="color: #004b87;">Quên mật khẩu?</a>
+                        </div>
+                        <button type="submit" class="btn text-white w-100 fw-bold" style="background-color: #004b87;">ĐĂNG NHẬP</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header text-white" style="background-color: #004b87;">
+                    <h5 class="modal-title fw-bold" id="registerModalLabel">Đăng Ký Tài Khoản Mới</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label for="regEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="regEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regName" class="form-label">Họ và tên</label>
+                            <input type="text" class="form-control" id="regName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPhone" class="form-label">Số điện thoại</label>
+                            <input type="tel" class="form-control" id="regPhone" pattern="[0-9]{10,11}" title="Vui lòng nhập từ 10-11 số" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPassword" class="form-label">Mật khẩu</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="regPassword" minlength="6" required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="regPassword">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regConfirm" class="form-label">Xác nhận mật khẩu</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="regConfirm" required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="regConfirm">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                            <div id="passwordError" class="text-danger mt-1 small" style="display:none;">Mật khẩu không khớp!</div>
+                        </div>
+                        <button type="submit" class="btn text-white w-100 fw-bold" style="background-color: #004b87;">ĐĂNG KÝ</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header text-white" style="background-color: #004b87;">
+                    <h5 class="modal-title fw-bold" id="forgotLabel">Khôi Phục Mật Khẩu</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="forgotForm">
+                        <p class="text-muted">Vui lòng nhập email bạn đã đăng ký. Chúng tôi sẽ gửi đường dẫn khôi phục mật khẩu vào email của bạn.</p>
+                        <div class="mb-3">
+                            <label for="forgotEmail" class="form-label">Email của bạn</label>
+                            <input type="email" class="form-control" id="forgotEmail" required>
+                        </div>
+                        <button type="submit" class="btn text-white w-100 fw-bold" style="background-color: #004b87;">GỬI YÊU CẦU</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

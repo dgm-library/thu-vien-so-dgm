@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Góp ý | DGM Library</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="shadow-sm">
+        <div class="bg-light py-1">
+            <div class="container d-flex justify-content-end align-items-center">
+                <div class="dropdown">
+                    <a href="#" class="text-decoration-none text-dark dropdown-toggle" id="accountDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-circle-user"></i> <span id="accountName">Tài khoản</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="accountDropdown">
+                        <li id="menuLogin"><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="fa-solid fa-right-to-bracket me-2"></i>Đăng nhập</a></li>
+                        <li id="menuRegister"><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#registerModal"><i class="fa-solid fa-user-plus me-2"></i>Đăng ký</a></li>
+                        <li id="menuProfile"><a class="dropdown-item" href="thong-tin-tai-khoan.html"><i class="fa-solid fa-address-card me-2"></i>Thông tin tài khoản</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li id="menuLogout" style="display: none;"><a class="dropdown-item text-danger" href="#" id="btnLogout"><i class="fa-solid fa-right-from-bracket me-2"></i>Đăng xuất</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #004b87;">
+            <div class="container">
+                <a class="navbar-brand fw-bold fs-3" href="index.html">
+                    <i class="fa-solid fa-book-open-reader"></i> DGM Library
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto fw-semibold">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                        
+                        <li class="nav-item dropdown dropdown-hover">
+                            <a class="nav-link dropdown-toggle" href="gioi-thieu.html" id="navbarDropdownIntro" role="button" aria-expanded="false">
+                                Giới thiệu
+                            </a>
+                            <ul class="dropdown-menu shadow border-0" aria-labelledby="navbarDropdownIntro">
+                                <li><a class="dropdown-item" href="gioi-thieu.html#gioi-thieu-chung">Giới thiệu thư viện</a></li>
+                                <li><a class="dropdown-item" href="gioi-thieu.html#noi-quy">Nội quy thư viện</a></li>
+                                <li><a class="dropdown-item" href="gioi-thieu.html#thong-ke">Bảng thống kê</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown dropdown-hover">
+                            <a class="nav-link dropdown-toggle" href="thong-tin-chung.html" id="navbarDropdownInfo" role="button" aria-expanded="false">
+                                Thông tin chung
+                            </a>
+                            <ul class="dropdown-menu shadow border-0" aria-labelledby="navbarDropdownInfo">
+                                <li><a class="dropdown-item" href="thong-tin-chung.html#thoi-gian">Thời gian hoạt động</a></li>
+                                <li><a class="dropdown-item" href="thong-tin-chung.html#dich-vu">Dịch vụ thư viện</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item"><a class="nav-link" href="tra-cuu.html">Tra cứu tài liệu</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="gop-y.html">Góp ý</a></li>
+                        <li class="nav-item"><a class="nav-link" href="lien-he.html">Liên hệ</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="bg-light py-5 border-bottom text-center">
+        <div class="container">
+            <h1 class="fw-bold text-uppercase" style="color: #004b87;">Góp Ý Xây Dựng Thư Viện</h1>
+            <p class="text-muted fs-5">Mọi ý kiến đóng góp của bạn đều giúp DGM Library ngày càng hoàn thiện hơn</p>
+        </div>
+    </div>
+
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow border-0" style="border-top: 5px solid #004b87 !important;">
+                    <div class="card-body p-4 p-md-5">
+                        <h3 class="fw-bold mb-4 text-center">Gửi ý kiến của bạn</h3>
+                        <p class="text-muted text-center mb-4">Các trường có dấu <span class="text-danger">*</span> là bắt buộc nhập.</p>
+                        
+                        <form id="feedbackForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="fbName" class="form-label fw-semibold">Họ và tên <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="fbName" placeholder="Nhập họ tên của bạn" required>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="fbPhone" class="form-label fw-semibold">Số điện thoại <span class="text-danger">*</span></label>
+                                    <input type="tel" class="form-control" id="fbPhone" pattern="[0-9]{10,11}" title="Vui lòng nhập số điện thoại hợp lệ (10-11 số)" placeholder="Nhập số điện thoại" required>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="fbEmail" class="form-label fw-semibold">Email</label>
+                                    <input type="email" class="form-control" id="fbEmail" placeholder="Nhập email">
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="fbAddress" class="form-label fw-semibold">Địa chỉ</label>
+                                    <input type="text" class="form-control" id="fbAddress" placeholder="Nhập địa chỉ">
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="fbContent" class="form-label fw-semibold">Nội dung góp ý <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="fbContent" rows="5" placeholder="Hãy viết chi tiết ý kiến đóng góp của bạn tại đây..." required></textarea>
+                            </div>
+
+                            <div class="text-center">
+                                <button type="submit" class="btn text-white fw-bold px-5 py-2" style="background-color: #004b87; font-size: 1.1rem;">
+                                    <i class="fa-regular fa-paper-plane me-2"></i>GỬI GÓP Ý
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-white pt-5 pb-3" style="background-color: #002e5b;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-5 mb-4">
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-book-open-reader"></i> DGM Library</h5>
+                    <p><i class="fa-solid fa-location-dot me-2"></i> 1 Đ. Võ Văn Ngân, Linh Chiểu, Thủ Đức, Hồ Chí Minh</p>
+                    <p><i class="fa-solid fa-phone me-2"></i> 0359 005 730</p>
+                    <p><i class="fa-solid fa-envelope me-2"></i> dgm.library@gmail.com</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="fw-bold mb-3">Liên kết nhanh</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="tra-cuu.html" class="text-white text-decoration-none">Tra cứu tài liệu</a></li>
+                        <li class="mb-2"><a href="thong-tin-chung.html" class="text-white text-decoration-none">Thời gian hoạt động </a></li>
+                        <li class="mb-2"><a href="gop-y.html" class="text-white text-decoration-none">Góp ý</a></li>
+                        <li class="mb-2 mt-4"><a href="admin.html" class="text-white text-decoration-none opacity-50"><i class="fa-solid fa-shield-halved me-1"></i> Quản trị viên</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Thống kê truy cập</h5>
+                    <p>Đang online: <strong>12</strong></p>
+                    <p>Tổng truy cập: <strong>8,452</strong></p>
+                </div>
+            </div>
+            <div class="border-top border-secondary pt-3 mt-3 text-center small">
+                &copy; 2026 Bản quyền thuộc về Nhóm DGM. Đồ án môn Thiết kế Web cơ bản.
+            </div>
+        </div>
+    </footer>
+
+    <button id="btnScrollTop" class="btn text-white rounded-circle shadow" title="Lên đầu trang" style="background-color: #004b87; border: none;">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header text-white" style="background-color: #004b87;">
+                    <h5 class="modal-title fw-bold" id="loginModalLabel">Đăng Nhập</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginUsername" class="form-label">Tài khoản:</label>
+                            <input type="text" class="form-control" id="loginUsername" placeholder="Nhập Email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Mật khẩu</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="loginPassword" required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="loginPassword">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                            <div id="loginError" class="text-danger mt-1 small" style="display:none;">Sai tên đăng nhập hoặc mật khẩu!</div>
+                        </div>
+                        <div class="d-flex justify-content-end mb-3">
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal" data-bs-dismiss="modal" class="text-decoration-none" style="color: #004b87;">Quên mật khẩu?</a>
+                        </div>
+                        <button type="submit" class="btn text-white w-100 fw-bold" style="background-color: #004b87;">ĐĂNG NHẬP</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header text-white" style="background-color: #004b87;">
+                    <h5 class="modal-title fw-bold" id="registerModalLabel">Đăng Ký Tài Khoản Mới</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label for="regEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="regEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regName" class="form-label">Họ và tên</label>
+                            <input type="text" class="form-control" id="regName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPhone" class="form-label">Số điện thoại</label>
+                            <input type="tel" class="form-control" id="regPhone" pattern="[0-9]{10,11}" title="Vui lòng nhập từ 10-11 số" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPassword" class="form-label">Mật khẩu</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="regPassword" minlength="6" required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="regPassword">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regConfirm" class="form-label">Xác nhận mật khẩu</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="regConfirm" required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button" data-target="regConfirm">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                            <div id="passwordError" class="text-danger mt-1 small" style="display:none;">Mật khẩu không khớp!</div>
+                        </div>
+                        <button type="submit" class="btn text-white w-100 fw-bold" style="background-color: #004b87;">ĐĂNG KÝ</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header text-white" style="background-color: #004b87;">
+                    <h5 class="modal-title fw-bold" id="forgotLabel">Khôi Phục Mật Khẩu</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="forgotForm">
+                        <p class="text-muted">Vui lòng nhập email bạn đã đăng ký. Chúng tôi sẽ gửi đường dẫn khôi phục mật khẩu vào email của bạn.</p>
+                        <div class="mb-3">
+                            <label for="forgotEmail" class="form-label">Email của bạn</label>
+                            <input type="email" class="form-control" id="forgotEmail" required>
+                        </div>
+                        <button type="submit" class="btn text-white w-100 fw-bold" style="background-color: #004b87;">GỬI YÊU CẦU</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Quản Trị | DGM Library</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f4f6f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .admin-header { background-color: #002e5b; }
+        .sidebar .list-group-item.active { background-color: #004b87; border-color: #004b87; }
+    </style>
+</head>
+<body>
+
+    <header class="shadow-sm admin-header">
+        <nav class="navbar navbar-dark container-fluid px-4 py-3">
+            <a class="navbar-brand fw-bold fs-4" href="index.html">
+                <i class="fa-solid fa-shield-halved text-warning me-2"></i> DGM ADMIN PANEL
+            </a>
+            <div class="d-flex align-items-center text-white">
+                <i class="fa-solid fa-user-tie fs-4 me-2"></i>
+                <span class="fw-bold me-4">Xin chào, Quản trị viên</span>
+                <a href="index.html" class="btn btn-outline-light btn-sm"><i class="fa-solid fa-right-from-bracket me-2"></i>Về trang web</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container-fluid my-4 px-4">
+        <div class="row">
+            
+            <div class="col-md-2 mb-4">
+                <div class="list-group shadow-sm sidebar">
+                    <a href="#" class="list-group-item list-group-item-action active fw-bold py-3" id="nav-feedbacks" onclick="switchAdminTab('feedbacks')">
+                        <i class="fa-solid fa-comments me-2"></i> Quản lý Góp ý
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action fw-bold py-3" id="nav-borrows" onclick="switchAdminTab('borrows')">
+                        <i class="fa-solid fa-book-open-reader me-2"></i> Quản lý đăng ký sách
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-10">
+                
+                <div id="feedbacks-section" class="card shadow-sm border-0 admin-section">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                        <h5 class="mb-0 fw-bold" style="color: #004b87;"><i class="fa-solid fa-envelope-open-text me-2"></i>Danh sách Góp ý từ người dùng</h5>
+                        <button id="btnClearFeedback" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash-can me-2"></i>Xóa tất cả dữ liệu</button>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive" id="tableFeedbackContainer">
+                            <table class="table table-hover table-bordered align-middle text-center mb-0">
+                                <thead class="table-secondary text-dark">
+                                    <tr>
+                                        <th scope="col" width="5%">STT</th>
+                                        <th scope="col" width="15%">Thời gian</th>
+                                        <th scope="col" width="15%">Người gửi</th>
+                                        <th scope="col" width="10%">Điện thoại</th>
+                                        <th scope="col" width="15%">Email</th>
+                                        <th scope="col" width="40%">Nội dung góp ý</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="feedbackTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="emptyFeedbackMessage" class="text-center py-5 text-muted" style="display: none;">
+                            <i class="fa-regular fa-folder-open fa-3x mb-3"></i>
+                            <h5>Hiện chưa có góp ý nào từ hệ thống.</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="borrows-section" class="card shadow-sm border-0 admin-section d-none">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                        <h5 class="mb-0 fw-bold" style="color: #004b87;"><i class="fa-solid fa-book-open-reader me-2"></i>Danh sách Đăng ký mượn sách</h5>
+                        <button id="btnClearBorrows" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash-can me-2"></i>Xóa tất cả dữ liệu</button>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive" id="tableBorrowsContainer">
+                            <table class="table table-hover table-bordered align-middle text-center mb-0">
+                                <thead class="table-secondary text-dark">
+                                    <tr>
+                                        <th scope="col" width="5%">STT</th>
+                                        <th scope="col" width="15%">Thời gian ĐK</th>
+                                        <th scope="col" width="15%">Người mượn</th>
+                                        <th scope="col" width="10%">Điện thoại</th>
+                                        <th scope="col" width="35%">Tên sách</th>
+                                        <th scope="col" width="10%">Ngày lấy</th>
+                                        <th scope="col" width="10%">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="borrowsTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="emptyBorrowsMessage" class="text-center py-5 text-muted" style="display: none;">
+                            <i class="fa-regular fa-folder-open fa-3x mb-3"></i>
+                            <h5>Hiện chưa có ai đăng ký mượn sách.</h5>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="modal fade" id="borrowDetailModal" tabindex="-1" aria-labelledby="borrowDetailLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header text-white" style="background-color: #004b87;">
+                    <h5 class="modal-title fw-bold" id="borrowDetailLabel"><i class="fa-solid fa-circle-info me-2"></i>Chi tiết đăng ký mượn sách</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body bg-light" id="borrowDetailBody">
+                    </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // HÀM CHUYỂN ĐỔI TAB MENU TRONG ADMIN
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.sidebar .list-group-item').forEach(el => el.classList.remove('active'));
+            document.getElementById('nav-' + tabName).classList.add('active');
+
+            document.querySelectorAll('.admin-section').forEach(el => el.classList.add('d-none'));
+            document.getElementById(tabName + '-section').classList.remove('d-none');
+        }
+
+        // HÀM MỞ POPUP XEM CHI TIẾT
+        window.viewBorrowDetail = function(index) {
+            let borrowsDB = JSON.parse(localStorage.getItem("dgm_borrows")) || [];
+            let detail = borrowsDB[index];
+            if (!detail) return;
+
+            let detailHTML = `
+                <div class="card border-0 shadow-sm mb-3">
+                    <div class="card-body">
+                        <h6 class="fw-bold text-primary border-bottom pb-2 mb-3"><i class="fa-solid fa-book me-2"></i>Thông tin sách</h6>
+                        <p class="mb-1"><strong>Tên sách:</strong> <span class="text-dark fw-bold">${detail.title}</span></p>
+                        <p class="mb-1"><strong>Tác giả:</strong> ${detail.author}</p>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm mb-3">
+                    <div class="card-body">
+                        <h6 class="fw-bold text-success border-bottom pb-2 mb-3"><i class="fa-solid fa-user me-2"></i>Thông tin người mượn</h6>
+                        <p class="mb-1"><strong>Họ và tên:</strong> ${detail.name}</p>
+                        <p class="mb-1"><strong>Số điện thoại:</strong> ${detail.phone}</p>
+                        <p class="mb-1"><strong>Email:</strong> ${detail.email}</p>
+                        <p class="mb-1"><strong>Địa chỉ:</strong> ${detail.address}</p>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h6 class="fw-bold text-danger border-bottom pb-2 mb-3"><i class="fa-solid fa-calendar-check me-2"></i>Thông tin thời gian</h6>
+                        <p class="mb-1"><strong>Đăng ký lúc:</strong> ${detail.time}</p>
+                        <p class="mb-1"><strong>Hẹn lấy sách:</strong> <span class="fw-bold text-danger fs-5">${detail.date}</span></p>
+                        <p class="mb-0 mt-2"><strong>Trạng thái:</strong> <span class="badge bg-warning text-dark px-3 py-2 fs-6">${detail.status || 'Chờ lấy sách'}</span></p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById("borrowDetailBody").innerHTML = detailHTML;
+            new bootstrap.Modal(document.getElementById('borrowDetailModal')).show();
+        };
+
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // ==========================================
+            // 1. CHỨC NĂNG QUẢN LÝ GÓP Ý
+            // ==========================================
+            const tbodyFeedback = document.getElementById("feedbackTableBody");
+            const emptyFeedbackMessage = document.getElementById("emptyFeedbackMessage");
+            const btnClearFeedback = document.getElementById("btnClearFeedback");
+            const tableFeedbackContainer = document.getElementById("tableFeedbackContainer");
+
+            function loadFeedbacks() {
+                let feedbacksDB = JSON.parse(localStorage.getItem("dgm_feedbacks")) || [];
+                tbodyFeedback.innerHTML = "";
+
+                if (feedbacksDB.length === 0) {
+                    emptyFeedbackMessage.style.display = "block";
+                    tableFeedbackContainer.style.display = "none";
+                } else {
+                    emptyFeedbackMessage.style.display = "none";
+                    tableFeedbackContainer.style.display = "block";
+                    
+                    let reversedFeedbacks = [...feedbacksDB].reverse(); 
+                    
+                    reversedFeedbacks.forEach((fb, index) => {
+                        let row = `
+                            <tr>
+                                <td class="fw-bold">${index + 1}</td>
+                                <td class="small text-muted">${fb.time}</td>
+                                <td class="fw-semibold text-primary">${fb.name}</td>
+                                <td>${fb.phone}</td>
+                                <td>${fb.email}</td>
+                                <td class="text-start">${fb.content}</td>
+                            </tr>
+                        `;
+                        tbodyFeedback.innerHTML += row;
+                    });
+                }
+            }
+
+            loadFeedbacks();
+
+            btnClearFeedback.addEventListener("click", function() {
+                let feedbacksDB = JSON.parse(localStorage.getItem("dgm_feedbacks")) || [];
+                if (feedbacksDB.length === 0) {
+                    alert("Không có dữ liệu nào để xóa!");
+                    return;
+                }
+
+                if (confirm("Bạn có chắc chắn muốn xóa TOÀN BỘ lịch sử góp ý không? Thao tác này không thể hoàn tác!")) {
+                    localStorage.removeItem("dgm_feedbacks"); 
+                    loadFeedbacks(); 
+                    alert("Đã dọn dẹp sạch sẽ dữ liệu góp ý!");
+                }
+            });
+
+            // ==========================================
+            // 2. CHỨC NĂNG QUẢN LÝ ĐĂNG KÝ MƯỢN SÁCH
+            // ==========================================
+            const tbodyBorrows = document.getElementById("borrowsTableBody");
+            const emptyBorrowsMessage = document.getElementById("emptyBorrowsMessage");
+            const btnClearBorrows = document.getElementById("btnClearBorrows");
+            const tableBorrowsContainer = document.getElementById("tableBorrowsContainer");
+
+            function loadBorrows() {
+                let borrowsDB = JSON.parse(localStorage.getItem("dgm_borrows")) || [];
+                tbodyBorrows.innerHTML = "";
+
+                if (borrowsDB.length === 0) {
+                    emptyBorrowsMessage.style.display = "block";
+                    tableBorrowsContainer.style.display = "none";
+                } else {
+                    emptyBorrowsMessage.style.display = "none";
+                    tableBorrowsContainer.style.display = "block";
+                    
+                    borrowsDB.forEach((br, index) => {
+                        let row = `
+                            <tr>
+                                <td class="fw-bold">${index + 1}</td>
+                                <td class="small text-muted">${br.time}</td>
+                                <td class="fw-semibold text-primary">${br.name}</td>
+                                <td>${br.phone}</td>
+                                <td class="fw-bold text-dark text-start">${br.title}</td>
+                                <td class="text-danger fw-bold">${br.date}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-info text-white shadow-sm" onclick="viewBorrowDetail(${index})" title="Xem chi tiết form">
+                                        <i class="fa-solid fa-eye"></i> Xem
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                        tbodyBorrows.innerHTML += row;
+                    });
+                }
+            }
+
+            loadBorrows();
+
+            btnClearBorrows.addEventListener("click", function() {
+                let borrowsDB = JSON.parse(localStorage.getItem("dgm_borrows")) || [];
+                if (borrowsDB.length === 0) {
+                    alert("Không có dữ liệu nào để xóa!");
+                    return;
+                }
+
+                if (confirm("Xóa toàn bộ danh sách đăng ký mượn sách?")) {
+                    localStorage.removeItem("dgm_borrows"); 
+                    loadBorrows(); 
+                    alert("Đã xóa sạch danh sách đăng ký mượn sách!");
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>

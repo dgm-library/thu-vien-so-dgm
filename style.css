@@ -1,0 +1,142 @@
+/* Thiết lập cơ bản */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+}
+
+/* Đệm trên cùng và cuộn mượt để khi click link Menu nhảy tới ID không bị Navbar che mất */
+html { 
+    scroll-padding-top: 80px; 
+    scroll-behavior: smooth; 
+}
+
+/* Hero Section với Video nền */
+.hero-section {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+}
+
+/* Định dạng cho Video lấp đầy khung */
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Đảm bảo video không bị méo */
+    z-index: 0;
+}
+
+/* Lớp phủ mờ màu xanh đậm để làm nổi bật thanh tìm kiếm */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 46, 91, 0.65); 
+    z-index: 1;
+}
+
+.drop-shadow {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+#heroSearchForm {
+    border: 3px solid #ffc107; 
+}
+
+#mainSearchInput:focus, #searchType:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+/* Hiệu ứng Quick Links */
+.quick-links a {
+    transition: transform 0.2s;
+}
+.quick-links a:hover {
+    transform: translateY(-5px);
+    color: #004b87 !important;
+}
+
+/* Card Sách */
+.book-card .card {
+    transition: all 0.3s ease;
+}
+.book-card .card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+/* Nút Scroll to Top */
+#btnScrollTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: none; 
+    z-index: 99;
+    width: 45px;
+    height: 45px;
+}
+
+/* ============================================== */
+/* HIỆU ỨNG HOVER CHO MENU DROPDOWN TRÊN DESKTOP  */
+/* ============================================== */
+@media all and (min-width: 992px) {
+    .dropdown-hover:hover .dropdown-menu {
+        display: block;
+        margin-top: 0;
+        animation: fadeDropdown 0.3s ease;
+    }
+}
+
+@keyframes fadeDropdown {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* CSS dùng để giới hạn số dòng hiển thị của đoạn văn */
+.text-truncate-4 {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: justify;
+}
+
+/* ============================================== */
+/* HIỆU ỨNG HỘP GỢI Ý TÌM KIẾM (AUTOCOMPLETE)     */
+/* ============================================== */
+.search-suggestions {
+    position: absolute;
+    top: 100%; /* Đẩy hộp gợi ý nằm ngay sát dưới form tìm kiếm */
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    z-index: 1050; /* Đảm bảo nó nổi lên trên các thành phần khác */
+    max-height: 350px;
+    overflow-y: auto;
+    border: 1px solid #e0e0e0;
+    margin-top: 8px; /* Khoảng cách một chút so với thanh search */
+}
+
+.suggestion-item {
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.suggestion-item:hover {
+    background-color: #f1f3f4; /* Màu xám nhạt khi hover giống Google */
+}
+
+/* Tùy chỉnh thanh cuộn cho đẹp mắt hơn */
+.search-suggestions::-webkit-scrollbar {
+    width: 6px;
+}
+.search-suggestions::-webkit-scrollbar-thumb {
+    background-color: #c1c1c1;
+    border-radius: 10px;
+}

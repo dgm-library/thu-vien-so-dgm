@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông tin tài khoản | DGM Library</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .nav-pills .nav-link {
+            color: #333;
+            text-align: left;
+            padding: 12px 20px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        .nav-pills .nav-link.active {
+            background-color: #004b87;
+            color: white;
+        }
+        .nav-pills .nav-link:hover:not(.active) {
+            background-color: #f8f9fa;
+        }
+        .account-sidebar {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .account-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            min-height: 500px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="shadow-sm">
+        <div class="bg-light py-1">
+            <div class="container d-flex justify-content-end align-items-center">
+                <div class="dropdown">
+                    <a href="#" class="text-decoration-none text-dark dropdown-toggle" id="accountDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-circle-user"></i> <span id="accountName">Tài khoản của tôi</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="accountDropdown">
+                        <li id="menuProfile"><a class="dropdown-item" href="thong-tin-tai-khoan.html"><i class="fa-solid fa-address-card me-2"></i>Thông tin tài khoản</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li id="menuLogout"><a class="dropdown-item text-danger" href="index.html" id="btnLogout"><i class="fa-solid fa-right-from-bracket me-2"></i>Đăng xuất</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #004b87;">
+            <div class="container">
+                <a class="navbar-brand fw-bold fs-3" href="index.html">
+                    <i class="fa-solid fa-book-open-reader"></i> DGM Library
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto fw-semibold">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                        
+                        <li class="nav-item dropdown dropdown-hover">
+                            <a class="nav-link dropdown-toggle" href="gioi-thieu.html" id="navbarDropdownIntro" role="button" aria-expanded="false">
+                                Giới thiệu
+                            </a>
+                            <ul class="dropdown-menu shadow border-0" aria-labelledby="navbarDropdownIntro">
+                                <li><a class="dropdown-item" href="gioi-thieu.html#gioi-thieu-chung">Giới thiệu thư viện</a></li>
+                                <li><a class="dropdown-item" href="gioi-thieu.html#noi-quy">Nội quy thư viện</a></li>
+                                <li><a class="dropdown-item" href="gioi-thieu.html#thong-ke">Bảng thống kê</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown dropdown-hover">
+                            <a class="nav-link dropdown-toggle" href="thong-tin-chung.html" id="navbarDropdownInfo" role="button" aria-expanded="false">
+                                Thông tin chung
+                            </a>
+                            <ul class="dropdown-menu shadow border-0" aria-labelledby="navbarDropdownInfo">
+                                <li><a class="dropdown-item" href="thong-tin-chung.html#thoi-gian">Thời gian hoạt động</a></li>
+                                <li><a class="dropdown-item" href="thong-tin-chung.html#dich-vu">Dịch vụ thư viện</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item"><a class="nav-link" href="tra-cuu.html">Tra cứu tài liệu</a></li>
+                        <li class="nav-item"><a class="nav-link" href="gop-y.html">Góp ý</a></li>
+                        <li class="nav-item"><a class="nav-link" href="lien-he.html">Liên hệ</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="bg-light py-4 border-bottom text-center">
+        <div class="container">
+            <h2 class="fw-bold text-uppercase" style="color: #004b87;">Thông tin tài khoản</h2>
+        </div>
+    </div>
+
+    <main class="container my-5">
+        <div class="row">
+            
+            <aside class="col-lg-3 col-md-4 mb-4">
+                <div class="account-sidebar">
+                    <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                        <button class="nav-link active" id="v-pills-dang-muon-tab" data-bs-toggle="pill" data-bs-target="#v-pills-dang-muon" type="button" role="tab"><i class="fa-solid fa-book-open me-2"></i> Sách đang mượn</button>
+                        
+                        <button class="nav-link" id="v-pills-da-tra-tab" data-bs-toggle="pill" data-bs-target="#v-pills-da-tra" type="button" role="tab"><i class="fa-solid fa-check-double me-2"></i> Sách đã trả</button>
+                        
+                        <button class="nav-link" id="v-pills-lich-su-tab" data-bs-toggle="pill" data-bs-target="#v-pills-lich-su" type="button" role="tab"><i class="fa-solid fa-clock-rotate-left me-2"></i> Lịch sử xem</button>
+                        
+                        <button class="nav-link" id="v-pills-yeu-thich-tab" data-bs-toggle="pill" data-bs-target="#v-pills-yeu-thich" type="button" role="tab"><i class="fa-solid fa-heart me-2 text-danger"></i> Mục yêu thích</button>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="col-lg-9 col-md-8">
+                <div class="account-content tab-content" id="v-pills-tabContent">
+                    
+                    <div class="tab-pane fade show active" id="v-pills-dang-muon" role="tabpanel">
+                        <h4 class="fw-bold mb-4" style="color: #004b87;"><i class="fa-solid fa-book-open me-2"></i>Sách Đang Mượn</h4>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle border">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Thông tin sách</th>
+                                        <th>Ngày mượn</th>
+                                        <th>Hạn trả</th>
+                                        <th>Trạng thái</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="4" class="text-center text-muted py-5">
+                                            <i class="fa-solid fa-book fa-3x mb-3 text-light"></i>
+                                            <br>Bạn hiện chưa mượn cuốn sách nào.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="v-pills-da-tra" role="tabpanel">
+                        <h4 class="fw-bold mb-4" style="color: #004b87;"><i class="fa-solid fa-check-double me-2"></i>Sách Đã Trả</h4>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle border">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Thông tin sách</th>
+                                        <th>Ngày mượn</th>
+                                        <th>Ngày trả thực tế</th>
+                                        <th>Trạng thái</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="4" class="text-center text-muted py-5">
+                                            <i class="fa-solid fa-list-check fa-3x mb-3 text-light"></i>
+                                            <br>Bạn chưa có lịch sử trả sách.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="v-pills-lich-su" role="tabpanel">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="fw-bold mb-0" style="color: #004b87;"><i class="fa-solid fa-clock-rotate-left me-2"></i>Lịch Sử Xem</h4>
+                            <button id="btnClearHistory" class="btn btn-outline-danger btn-sm"><i class="fa-solid fa-trash-can me-1"></i> Xóa lịch sử</button>
+                        </div>
+                        <div class="row" id="historyList"></div>
+                    </div>
+
+                    <div class="tab-pane fade" id="v-pills-yeu-thich" role="tabpanel">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="fw-bold mb-0" style="color: #004b87;"><i class="fa-solid fa-heart me-2 text-danger"></i>Mục Yêu Thích</h4>
+                            <button id="btnClearFavorites" class="btn btn-outline-danger btn-sm"><i class="fa-solid fa-trash-can me-1"></i> Xóa tất cả</button>
+                        </div>
+                        <div class="row" id="favoriteList"></div>
+                    </div>
+
+                </div> 
+            </div> 
+        </div>
+    </main>
+
+    <footer class="text-white pt-5 pb-3" style="background-color: #002e5b;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-5 mb-4">
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-book-open-reader"></i> DGM Library</h5>
+                    <p><i class="fa-solid fa-location-dot me-2"></i> 1 Đ. Võ Văn Ngân, Linh Chiểu, Thủ Đức, Hồ Chí Minh</p>
+                    <p><i class="fa-solid fa-phone me-2"></i> 0359 005 730</p>
+                    <p><i class="fa-solid fa-envelope me-2"></i> dgm.library@gmail.com</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="fw-bold mb-3">Liên kết nhanh</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="tra-cuu.html" class="text-white text-decoration-none">Tra cứu tài liệu</a></li>
+                        <li class="mb-2"><a href="thong-tin-chung.html" class="text-white text-decoration-none">Thời gian hoạt động</a></li>
+                        <li class="mb-2"><a href="gop-y.html" class="text-white text-decoration-none">Góp ý</a></li>
+                        <li class="mb-2 mt-4"><a href="admin.html" class="text-white text-decoration-none opacity-50"><i class="fa-solid fa-shield-halved me-1"></i> Quản trị viên</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Thống kê truy cập</h5>
+                    <p>Đang online: <strong>12</strong></p>
+                    <p>Tổng truy cập: <strong>8,452</strong></p>
+                </div>
+            </div>
+            <div class="border-top border-secondary pt-3 mt-3 text-center small">
+                &copy; 2026 Bản quyền thuộc về Nhóm DGM. Đồ án môn Thiết kế Web cơ bản.
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="bookDetailModal" tabindex="-1" aria-labelledby="bookDetailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header text-white" style="background-color: #004b87;">
+                    <h5 class="modal-title fw-bold" id="modalBookTitle">Thông chi tiết tài liệu</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row">
+                        <div class="col-md-4 mb-3 mb-md-0 text-center">
+                            <img id="modalBookImg" src="" alt="Bìa sách" class="img-fluid rounded shadow" style="max-height: 350px; object-fit: cover;">
+                        </div>
+                        <div class="col-md-8">
+                            <div id="modalBookBadges" class="mb-2"></div>
+                            <h4 id="modalBookName" class="fw-bold mb-3" style="color: #004b87;"></h4>
+                            <p id="modalBookAuthor" class="mb-1 fs-6"></p>
+                            <p id="modalBookInfo" class="mb-3 fs-6"></p>
+                            <h6 class="fw-bold border-bottom pb-2 mt-4">Nội dung giới thiệu:</h6>
+                            <p id="modalBookDesc" class="text-justify text-muted" style="line-height: 1.8;"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    <a href="#" id="modalBookLink" target="_blank" class="btn text-white fw-bold px-4" style="background-color: #004b87; display: none;"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+        const badge_vanhoc = '<span class="badge bg-primary">Văn học</span>';
+        const badge_kinhte = '<span class="badge bg-warning text-dark">Kinh tế</span>';
+        const badge_congnghe = '<span class="badge bg-info text-dark">Công nghệ</span>';
+        const badge_kynang = '<span class="badge text-white" style="background-color: #fd7e14;">Kỹ năng sống</span>';
+        
+        const badge_digital = '<span class="badge bg-success"><i class="fa-solid fa-cloud-arrow-down me-1"></i>Tài liệu số</span>';
+        const badge_book = '<span class="badge bg-secondary"><i class="fa-solid fa-book me-1"></i>Sách in</span>';
+        const badge_both = '<span class="badge" style="background-color: #6f42c1;"><i class="fa-solid fa-layer-group me-1"></i>In & Số</span>';
+
+        // Dữ liệu giả lập sách (để load detail modal)
+        const fullBooksData = [
+            { title: "Chuyện Tình New York", author: "Hà Kin", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2zGaruOrWz_-lEhFaTX0QpQ6wwQHQlrN7rg&s", info: "<strong>Định dạng:</strong> PDF", badges: badge_vanhoc + badge_digital, desc: "Một câu chuyện tình yêu lãng mạn tại New York.", link: "https://hoavouu.com/images/file/HJ039GAx0QgQAHh0/chuyen-tinh-new-york-ha-kin.pdf", type: "digital" },
+            { title: "To Kill a Mockingbird", author: "Harper Lee", img: "https://easyeducation.vn/wp-content/uploads/2021/08/truyen-to-kill-a-mockingbird.jpg", info: "<strong>Định dạng:</strong> Sách in", badges: badge_vanhoc + badge_book, desc: "Tiểu thuyết kinh điển về bất công và phân biệt chủng tộc.", link: "", type: "book" },
+            { title: "Principles of Economics", author: "N. Gregory Mankiw", img: "https://www.cengage.com/covers/imageServlet?image_type=LRGFC&catalog=cengage&productISBN13=9780357687154", info: "<strong>Định dạng:</strong> PDF", badges: badge_kinhte + badge_digital, desc: "Giáo trình nhập môn kinh tế học.", link: "https://files.znu.edu.ua/files/Bibliobooks/Inshi66/0048973.pdf", type: "digital" },
+            { title: "Hồng Lâu Mộng", author: "Tào Tuyết Cần", img: "https://www.sachhayonline.com/uploads/books/6971ab8b7aa4b_1769057163.jpg", info: "<strong>Định dạng:</strong> In & PDF", badges: badge_vanhoc + badge_both, desc: "Đại quan viên và giấc mộng hồng lâu.", link: "https://www.sachhayonline.com/uploads/books/pdf/hong-lau-mong-1771865599.pdf", type: "both" }
+            // Lưu ý: Đây là mảng tĩnh để ví dụ, trên thực tế mảng này có 67 cuốn bạn đã add.
+        ];
+
+        window.openDetailFromAccount = function(title) {
+            // Tìm trong fullBooksData hoặc lấy dữ liệu từ localStorage để render
+            let book = fullBooksData.find(b => b.title === title);
+            
+            // Nếu không tìm thấy trong mảng tĩnh trên, chúng ta dùng dữ liệu từ History/Favorites đã lưu để bù đắp
+            if(!book) {
+                let historyDB = JSON.parse(localStorage.getItem("dgm_history")) || [];
+                let favDB = JSON.parse(localStorage.getItem("dgm_favorites")) || [];
+                let foundInLocal = historyDB.find(b => b.title === title) || favDB.find(b => b.title === title);
+                
+                if(foundInLocal) {
+                    book = {
+                        title: foundInLocal.title,
+                        author: "Cập nhật sau",
+                        img: foundInLocal.imgSrc,
+                        info: "",
+                        badges: foundInLocal.badges,
+                        desc: "Không thể load thông tin chi tiết (Lỗi mảng cục bộ).",
+                        link: foundInLocal.link,
+                        type: foundInLocal.badges.includes("In & Số") ? "both" : (foundInLocal.badges.includes("Sách in") ? "book" : "digital")
+                    }
+                } else return;
+            }
+
+            document.getElementById("modalBookName").innerText = book.title;
+            document.getElementById("modalBookAuthor").innerHTML = book.author.includes("Tác giả") ? book.author : "<strong>Tác giả:</strong> " + book.author;
+            document.getElementById("modalBookInfo").innerHTML = book.info || "";
+            document.getElementById("modalBookImg").src = book.img;
+            document.getElementById("modalBookBadges").innerHTML = book.badges || "";
+            document.getElementById("modalBookDesc").innerText = book.desc || "";
+
+            let linkBtn = document.getElementById("modalBookLink");
+            let footer = linkBtn.parentElement;
+            let link = book.link || "#";
+
+            footer.querySelectorAll('.dynamic-btn').forEach(btn => btn.remove());
+            linkBtn.style.display = "none";
+
+            if (book.type === "both") {
+                let borrowBtn = document.createElement("button");
+                borrowBtn.className = "btn btn-primary dynamic-btn me-2";
+                borrowBtn.innerHTML = '<i class="fa-solid fa-pen-to-square me-1"></i> Đăng ký mượn sách';
+                borrowBtn.onclick = function() { window.openBorrowModal(book.title, book.author.replace("Tác giả:", "")); };
+                
+                let readBtn = document.createElement("a");
+                readBtn.className = "btn btn-success dynamic-btn";
+                readBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-down me-1"></i> Đọc / Tải tài liệu';
+                readBtn.setAttribute("target", "_blank");
+                readBtn.href = link;
+                
+                footer.insertBefore(borrowBtn, linkBtn);
+                footer.insertBefore(readBtn, linkBtn);
+            } else if (book.type === "book" || link === "#" || link === "") {
+                let borrowBtn = document.createElement("button");
+                borrowBtn.className = "btn btn-primary dynamic-btn";
+                borrowBtn.innerHTML = '<i class="fa-solid fa-pen-to-square me-1"></i> Đăng ký mượn sách';
+                borrowBtn.onclick = function() { window.openBorrowModal(book.title, book.author.replace("Tác giả:", "")); };
+                footer.insertBefore(borrowBtn, linkBtn);
+            } else {
+                let readBtn = document.createElement("a");
+                readBtn.className = "btn btn-success dynamic-btn";
+                readBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-down me-1"></i> Đọc / Tải tài liệu';
+                readBtn.setAttribute("target", "_blank");
+                readBtn.href = link;
+                footer.insertBefore(readBtn, linkBtn);
+            }
+
+            new bootstrap.Modal(document.getElementById('bookDetailModal')).show();
+        };
+
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // ===============================================
+            // 1. HÀM LOAD DANH SÁCH YÊU THÍCH LỌC THEO TÀI KHOẢN
+            // ===============================================
+            function loadFavorites() {
+                let currentUser = JSON.parse(localStorage.getItem("dgm_current_user"));
+                let allFavorites = JSON.parse(localStorage.getItem("dgm_favorites")) || [];
+                let favContainer = document.getElementById("favoriteList");
+                if(!favContainer || !currentUser) return;
+
+                // CHỈ LẤY YÊU THÍCH CỦA TÀI KHOẢN ĐANG ĐĂNG NHẬP
+                let favorites = allFavorites.filter(b => b.username === currentUser.username);
+
+                favContainer.innerHTML = ""; 
+
+                if (favorites.length === 0) {
+                    favContainer.innerHTML = "<p class='text-muted fs-5 mt-3'>Bạn chưa có tài liệu nào trong mục yêu thích. Hãy ra trang Tra cứu để thả tim tài liệu nhé!</p>";
+                    return;
+                }
+
+                favorites.forEach(book => {
+                    let safeTitle = book.title.replace(/'/g, "\\'");
+                    let cardHtml = `
+                    <div class="col-lg-4 col-sm-6 mb-4">
+                        <div class="card h-100 shadow-sm border-0 position-relative">
+                            <button class="btn btn-light rounded-circle position-absolute text-danger shadow btn-remove-fav" data-title="${book.title}" style="top: 10px; right: 10px; z-index: 10;" title="Bỏ yêu thích">
+                                <i class="fa-solid fa-heart"></i>
+                            </button>
+                            <img src="${book.imgSrc}" class="card-img-top" alt="Sách" style="height: 250px; object-fit: cover;">
+                            <div class="card-body d-flex flex-column">
+                                <div class="mb-2 d-flex justify-content-between">${book.badges}</div>
+                                <h6 class="card-title fw-bold" style="color: #004b87;">${book.title}</h6>
+                                <button onclick="openDetailFromAccount('${safeTitle}')" class="btn btn-outline-primary btn-sm w-100 mt-auto fw-bold" style="border-color: #004b87; color: #004b87;">
+                                    <i class="fa-solid fa-circle-info me-1"></i> Xem chi tiết
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                    favContainer.innerHTML += cardHtml;
+                });
+            }
+
+            // ===============================================
+            // 2. HÀM LOAD LỊCH SỬ XEM SÁCH THEO USER
+            // ===============================================
+            function loadHistory() {
+                let currentUser = JSON.parse(localStorage.getItem("dgm_current_user"));
+                let historyContainer = document.getElementById("historyList");
+                if(!historyContainer || !currentUser) return;
+
+                let historyDB = JSON.parse(localStorage.getItem("dgm_history")) || [];
+                let userHistory = historyDB.filter(h => h.username === currentUser.username);
+
+                historyContainer.innerHTML = "";
+
+                if (userHistory.length === 0) {
+                    historyContainer.innerHTML = "<p class='text-muted fs-5 mt-3'>Bạn chưa xem tài liệu nào gần đây.</p>";
+                    return;
+                }
+
+                userHistory.slice(0, 12).forEach(book => {
+                    let safeTitle = book.title.replace(/'/g, "\\'");
+                    let cardHtml = `
+                    <div class="col-lg-4 col-sm-6 mb-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <img src="${book.imgSrc}" class="card-img-top" alt="Sách" style="height: 250px; object-fit: cover;">
+                            <div class="card-body d-flex flex-column">
+                                <div class="mb-2 d-flex justify-content-between">${book.badges}</div>
+                                <h6 class="card-title fw-bold" style="color: #004b87;">${book.title}</h6>
+                                <p class="text-muted small mb-3 mt-auto"><i class="fa-regular fa-clock me-1"></i> Xem lúc: ${book.time}</p>
+                                <button onclick="openDetailFromAccount('${safeTitle}')" class="btn btn-outline-primary btn-sm w-100 fw-bold" style="border-color: #004b87; color: #004b87;">
+                                    <i class="fa-solid fa-circle-info me-1"></i> Xem chi tiết
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                    historyContainer.innerHTML += cardHtml;
+                });
+            }
+
+            loadFavorites();
+            loadHistory();
+
+            // ===============================================
+            // 3. TÍNH NĂNG XÓA 1 SÁCH KHỎI YÊU THÍCH
+            // ===============================================
+            document.addEventListener("click", function(e) {
+                let btnRemove = e.target.closest(".btn-remove-fav");
+                if (btnRemove) {
+                    if(confirm("Bạn muốn bỏ cuốn sách này khỏi mục yêu thích?")) {
+                        let currentUser = JSON.parse(localStorage.getItem("dgm_current_user"));
+                        let titleToRemove = btnRemove.getAttribute("data-title");
+                        let favorites = JSON.parse(localStorage.getItem("dgm_favorites")) || [];
+                        
+                        // Chỉ xóa sách có title tương ứng CỦA TÀI KHOẢN ĐANG ĐĂNG NHẬP
+                        favorites = favorites.filter(b => !(b.title === titleToRemove && b.username === currentUser.username));
+                        localStorage.setItem("dgm_favorites", JSON.stringify(favorites));
+                        
+                        loadFavorites(); 
+                    }
+                }
+            });
+
+            // ===============================================
+            // 4. NÚT XÓA TẤT CẢ YÊU THÍCH
+            // ===============================================
+            let btnClearFavorites = document.getElementById("btnClearFavorites");
+            if (btnClearFavorites) {
+                btnClearFavorites.addEventListener("click", function() {
+                    if(confirm("Bạn có chắc muốn xóa toàn bộ danh sách yêu thích của mình không?")) {
+                        let currentUser = JSON.parse(localStorage.getItem("dgm_current_user"));
+                        let favorites = JSON.parse(localStorage.getItem("dgm_favorites")) || [];
+                        
+                        // Giữ lại dữ liệu yêu thích của người khác, chỉ xóa của tài khoản đang đăng nhập
+                        favorites = favorites.filter(b => b.username !== currentUser.username);
+                        
+                        localStorage.setItem("dgm_favorites", JSON.stringify(favorites));
+                        loadFavorites(); 
+                        alert("Đã xóa toàn bộ danh sách yêu thích thành công!");
+                    }
+                });
+            }
+
+            // ===============================================
+            // 5. NÚT XÓA LỊCH SỬ XEM SÁCH
+            // ===============================================
+            let btnClearHistory = document.getElementById("btnClearHistory");
+            if (btnClearHistory) {
+                btnClearHistory.addEventListener("click", function() {
+                    if(confirm("Bạn có chắc muốn xóa toàn bộ lịch sử xem sách của mình không?")) {
+                        let currentUser = JSON.parse(localStorage.getItem("dgm_current_user"));
+                        let historyDB = JSON.parse(localStorage.getItem("dgm_history")) || [];
+                        
+                        historyDB = historyDB.filter(h => h.username !== currentUser.username);
+                        
+                        localStorage.setItem("dgm_history", JSON.stringify(historyDB));
+                        loadHistory(); 
+                        alert("Đã xóa lịch sử xem thành công!");
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
